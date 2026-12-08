@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+# Alvin | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio website of **Alvin**, an Information Systems student at Universitas Terbuka and aspiring frontend developer. It introduces who I am, shows the projects I've built, and makes it easy to get in touch.
 
-Currently, two official plugins are available:
+**Live site:** https://alvin-portofolio-20jh.netlify.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Built with
 
-## React Compiler
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for development and builds
+- Plain CSS with CSS variables (no UI framework)
+- [Fontsource](https://fontsource.org/) for self-hosted fonts (Anton, Space Grotesk, Space Mono)
+- Deployed on [Netlify](https://www.netlify.com/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What I practiced
 
-## Expanding the Oxlint configuration
+- Splitting a page into typed React components (props, union types, optional fields)
+- Keeping content in typed data files, separate from the UI
+- Responsive layout with CSS grid and flexbox, from desktop down to phone width
+- Keyboard focus styles, semantic HTML, and reduced-motion support
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Run it locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the address shown in the terminal (usually http://localhost:5173).
+
+Other commands:
+
+```bash
+npm run build     # type-check and create the production build in dist/
+npm run preview   # preview the production build locally
+```
+
+## Project structure
+
+```
+src/
+  components/   one folder-level file per section (Navbar, Hero, Projects, ...)
+  data/         all text content: hero, projects, about, contact, tech stack
+  types.ts      shared TypeScript types for the content
+  main.tsx      app entry point
+  index.css     global styles and design tokens (colors, fonts)
+```
+
+## Updating the content
+
+All the text on the site lives in `src/data/`. To add a project, add one more entry to `src/data/projects.ts`. The card is generated automatically, and TypeScript will flag any missing or misspelled field.
