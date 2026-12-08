@@ -4,7 +4,7 @@ export const contactContent: ContactContent = {
   heading: ["Ada lowongan?", "Gas ngobrol."],
   text: "Terbuka untuk magang dan posisi junior frontend. Kirim pesan, saya balas secepatnya.",
   // GANTI dengan email aslimu:
-  email: "email-kamu@example.com",
+  email: "alvindwicahyo@gmail.com",
   links: [
     // GANTI dengan link profilmu:
     {

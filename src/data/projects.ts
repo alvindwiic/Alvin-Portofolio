@@ -8,9 +8,9 @@ export const projects: Project[] = [
       "Dari codelab Material Components jadi toko online lengkap: login, keranjang, checkout, dan riwayat pesanan.",
     tags: ["Vite", "SCSS", "Material Components", "Netlify"],
     tone: "cream",
-    // Isi dengan link aslimu, lalu hapus tanda // di depannya:
-    // demoUrl: "https://....netlify.app",
-    // repoUrl: "https://github.com/username/shrine",
+
+    demoUrl: "https://radiant-buttercream-d60070.netlify.app/",
+    repoUrl: "https://github.com/alvindwiic/E-comerce-L1-",
   },
   {
     title: "This site",
@@ -19,6 +19,6 @@ export const projects: Project[] = [
       "Portofolio yang sedang kamu lihat. Dibangun dengan React dan TypeScript, desainnya dari Figma.",
     tags: ["React", "TypeScript", "Vite"],
     tone: "accent",
-    // repoUrl: "https://github.com/username/alvin-portfolio",
+    repoUrl: "https://github.com/alvindwiic/Alvin-Portofolio",
   },
 ];
