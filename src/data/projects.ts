@@ -9,6 +9,11 @@ export const projects: Project[] = [
     tags: ["Vite", "SCSS", "Material Components", "Netlify"],
     tone: "cream",
 
+    image: {
+      src: "/images/shrine.png",
+      alt: "Halaman utama Shrine yang menampilkan daftar produk",
+    },
+
     demoUrl: "https://radiant-buttercream-d60070.netlify.app/",
     repoUrl: "https://github.com/alvindwiic/E-comerce-L1-",
   },

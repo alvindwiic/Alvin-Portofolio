@@ -6,11 +6,26 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({ project }: ProjectCardProps) {
-  const { title, kind, description, tags, tone, demoUrl, repoUrl } = project;
+  const { title, kind, description, tags, tone, image, demoUrl, repoUrl } =
+    project;
+
+  // Kalau proyek punya gambar, poster memakai gambar; kalau tidak, pakai warna.
+  const posterClass = image
+    ? "project__poster project__poster--image"
+    : `project__poster project__poster--${tone}`;
 
   return (
     <article className="project">
-      <div className={`project__poster project__poster--${tone}`}>
+      <div className={posterClass}>
+        {image && (
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="project__image"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
         <span className="project__kind">{kind}</span>
         <h3 className="project__title">{title}</h3>
       </div>

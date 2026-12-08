@@ -16,12 +16,18 @@ export type HeroContent = {
   secondaryCta: CtaLink;
 };
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+};
+
 export type Project = {
   title: string;
   kind: string;
   description: string;
   tags: string[];
   tone: "cream" | "accent";
+  image?: ProjectImage;
   demoUrl?: string;
   repoUrl?: string;
 };
