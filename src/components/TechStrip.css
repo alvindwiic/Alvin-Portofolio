@@ -1,0 +1,39 @@
+.tech-strip {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 18px 64px;
+}
+
+.tech-strip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Pemisah ditaruh di belakang tiap item (kecuali yang terakhir),
+   supaya kalau teks turun baris, garis miring tidak muncul di awal baris. */
+.tech-strip__item:not(:last-child)::after {
+  content: "/";
+  margin: 0 18px;
+}
+
+@media (max-width: 640px) {
+  .tech-strip {
+    padding: 16px 24px;
+  }
+
+  .tech-strip__list {
+    font-size: 20px;
+  }
+
+  .tech-strip__item:not(:last-child)::after {
+    margin: 0 10px;
+  }
+}
