@@ -10,7 +10,7 @@ export const projects: Project[] = [
     tone: "cream",
 
     image: {
-      src: "/images/shrine.png",
+      src: "/images/shrine.jpg",
       alt: "Halaman utama Shrine yang menampilkan daftar produk",
     },
 
