@@ -9,7 +9,7 @@ const links: CtaLink[] = [
     href: "https://www.linkedin.com/in/alvin-dwicahyo/",
   },
   { label: "GitHub", href: "https://github.com/alvindwiic" },
-  { label: "WhatsApp", href: "https://wa.me/6282258840582" },
+  //{ label: "WhatsApp", href: "https://wa.me/6282258840582" },
   { label: "Instagram", href: "https://instagram.com/alvinndwiic_" },
 ];
 

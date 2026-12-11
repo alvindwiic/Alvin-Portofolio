@@ -29,7 +29,7 @@ export const heroContent: Record<Language, HeroContent> = {
     primaryCta: { label: "View work", href: "#work" },
     secondaryCta: {
       label: "Download CV",
-      href: "/cv-alvin.pdf",
+      href: "/CV Alvin Dwi Cahyo-New-EN.pdf",
       download: true,
     },
   },
@@ -62,7 +62,7 @@ export const heroContent: Record<Language, HeroContent> = {
     // Kalau nanti punya CV berbahasa Indonesia, ganti href-nya, misalnya "/cv-alvin-id.pdf"
     secondaryCta: {
       label: "Unduh CV",
-      href: "/cv-alvin.pdf",
+      href: "/CV Alvin Dwi Cahyo-New-ID.pdf",
       download: true,
     },
   },

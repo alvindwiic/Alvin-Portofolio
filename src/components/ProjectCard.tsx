@@ -47,12 +47,12 @@ function ProjectCard({ project }: ProjectCardProps) {
       <div className="project__links">
         {demoUrl && (
           <a href={demoUrl} target="_blank" rel="noreferrer">
-            Live demo ↗
+            Live demo
           </a>
         )}
         {repoUrl && (
           <a href={repoUrl} target="_blank" rel="noreferrer">
-            GitHub ↗
+            GitHub
           </a>
         )}
       </div>
