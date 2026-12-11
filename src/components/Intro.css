@@ -1,0 +1,57 @@
+/* Layar pembuka: flex + justify-content membuat tulisan selalu tepat di tengah,
+   dan ukuran hurufnya mengecil di layar sempit supaya tidak terpotong. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  overflow: hidden;
+  background: var(--bg);
+  animation: intro-out 0.7s cubic-bezier(0.77, 0, 0.18, 1) 1.6s forwards;
+}
+
+.intro__name {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  /* Cukup untuk kata sekitar 11 karakter. Kalau kata di Intro.tsx diganti
+     dengan yang lebih panjang, kecilkan angka 14vw. */
+  font-size: clamp(2.25rem, 14vw, 12rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+/* Tiap huruf naik dari balik "topeng" yang memotong bagian bawahnya */
+.intro__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.intro__letter {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: intro-letter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.intro__dot {
+  color: var(--accent);
+}
+
+@keyframes intro-letter {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    transform: translateY(-100%);
+  }
+}

@@ -1,5 +1,5 @@
 .projects {
-  padding: 96px 64px;
+  padding: var(--section-y) var(--pad-x);
 }
 
 .projects__header {
@@ -8,7 +8,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px 48px;
-  margin-bottom: 48px;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
 .projects__title {
@@ -26,20 +26,10 @@
   opacity: 0.8;
 }
 
+/* Kolom menyesuaikan lebar yang tersedia: dua kolom kalau cukup lega,
+   satu kolom kalau sempit, tanpa perlu media query. */
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 32px;
-}
-
-@media (max-width: 900px) {
-  .projects__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .projects {
-    padding: 64px 24px;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: clamp(40px, 4vw, 48px) clamp(20px, 2.5vw, 32px);
 }

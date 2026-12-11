@@ -11,9 +11,10 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  min-height: 320px;
-  padding: 24px;
+  min-height: clamp(260px, 30vw, 360px);
+  padding: clamp(16px, 2vw, 24px);
   color: var(--bg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project__poster--cream {
@@ -39,6 +40,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project__kind {
@@ -55,6 +57,7 @@
   font-size: clamp(3rem, 7vw, 6.5rem);
   line-height: 0.9;
   text-transform: uppercase;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project__poster--image .project__kind,
@@ -91,15 +94,22 @@
 }
 
 .project__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px;
   border: 1px solid rgba(245, 236, 220, 0.4);
   font-family: var(--font-mono);
   font-size: 11px;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .project__links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -107,11 +117,37 @@
 }
 
 .project__links a {
-  border-bottom: 1px solid transparent;
+  padding: 8px 0 6px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
   color: var(--accent);
+  transition: background-size 0.25s ease;
 }
 
-.project__links a:hover,
 .project__links a:focus-visible {
-  border-bottom-color: currentColor;
+  background-size: 100% 1px;
+}
+
+/* Efek saat kursor di atas kartu (hanya di perangkat yang punya kursor) */
+@media (hover: hover) {
+  .project:hover .project__poster {
+    transform: translateY(-6px);
+  }
+
+  .project:hover .project__image {
+    transform: scale(1.05);
+  }
+
+  .project:hover .project__title {
+    transform: translateX(6px);
+  }
+
+  .project__tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .project__links a:hover {
+    background-size: 100% 1px;
+  }
 }

@@ -3,8 +3,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 24px 64px;
+  gap: 4px 12px;
+  padding: 16px var(--pad-x);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -16,13 +16,11 @@
   opacity: 0.7;
 }
 
+.footer__top {
+  padding: 8px 0;
+}
+
 .footer__top:hover,
 .footer__top:focus-visible {
   color: var(--accent);
-}
-
-@media (max-width: 640px) {
-  .footer {
-    padding: 24px;
-  }
 }

@@ -1,39 +1,80 @@
 .tech-strip {
+  overflow: hidden;
+  padding: clamp(14px, 2vw, 18px) 0;
   background: var(--accent);
   color: var(--bg);
-  padding: 18px 64px;
+}
+
+.tech-strip__track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 30s linear infinite;
 }
 
 .tech-strip__list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 0;
+  flex-shrink: 0;
+  align-items: center;
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
 
-/* Pemisah ditaruh di belakang tiap item (kecuali yang terakhir),
-   supaya kalau teks turun baris, garis miring tidak muncul di awal baris. */
-.tech-strip__item:not(:last-child)::after {
-  content: "/";
-  margin: 0 18px;
+.tech-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .tech-strip {
-    padding: 16px 24px;
+/* Pemisah di belakang tiap item, termasuk yang terakhir, supaya
+   sambungan antar salinan tetap rapi */
+.tech-strip__item::after {
+  content: "/";
+  margin: 0 clamp(14px, 2vw, 24px);
+}
+
+.tech-strip__icon {
+  flex-shrink: 0;
+  font-size: 0.95em;
+}
+
+/* Geser sejauh satu salinan (25% dari empat salinan), lalu ulang */
+@keyframes tech-marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+/* Berhenti saat kursor di atas strip */
+@media (hover: hover) {
+  .tech-strip:hover .tech-strip__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Tanpa gerakan: tampilkan satu daftar saja dan biarkan turun baris */
+@media (prefers-reduced-motion: reduce) {
+  .tech-strip__track {
+    width: auto;
+    padding-inline: var(--pad-x);
   }
 
   .tech-strip__list {
-    font-size: 20px;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
 
-  .tech-strip__item:not(:last-child)::after {
-    margin: 0 10px;
+  .tech-strip__list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .tech-strip__item:last-child::after {
+    display: none;
   }
 }

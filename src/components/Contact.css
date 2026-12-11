@@ -1,18 +1,21 @@
 .contact {
+  padding: var(--section-y) var(--pad-x);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.contact__inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding: 96px 64px;
-  background: var(--accent);
-  color: var(--bg);
 }
 
 .contact__heading {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 10vw, 9rem);
+  font-size: clamp(2.5rem, 8.5vw + 0.9rem, 9rem);
   line-height: 0.9;
   text-transform: uppercase;
 }
@@ -24,42 +27,62 @@
 .contact__text {
   margin: 0;
   max-width: 48ch;
-  font-size: 18px;
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
   line-height: 1.5;
 }
 
 .contact__email {
   border-bottom: 2px solid currentColor;
-  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-size: clamp(1.125rem, 3vw, 2rem);
   overflow-wrap: anywhere;
 }
 
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Tombol sosmed: logo + nama, berbingkai tipis */
+.contact__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--bg);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.contact a:hover,
-.contact a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.contact__social-icon {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+@media (hover: hover) {
+  .contact__social:hover {
+    transform: translateY(-3px);
+    background: var(--bg);
+    color: var(--cream);
+  }
+
+  .contact__email:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .contact a:focus-visible {
   outline: 2px solid var(--bg);
   outline-offset: 4px;
-}
-
-@media (max-width: 640px) {
-  .contact {
-    padding: 64px 24px;
-  }
 }

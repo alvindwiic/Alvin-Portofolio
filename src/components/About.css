@@ -1,8 +1,8 @@
 .about {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 48px;
-  padding: 96px 64px;
+  gap: clamp(32px, 5vw, 48px);
+  padding: var(--section-y) var(--pad-x);
   background: var(--cream);
   color: var(--bg);
 }
@@ -25,7 +25,7 @@
 .about__bio {
   margin: 0;
   max-width: 60ch;
-  font-size: 20px;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
   line-height: 1.5;
 }
 
@@ -59,20 +59,33 @@
 }
 
 .about__chip {
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
   border: 1px solid var(--bg);
   font-family: var(--font-mono);
   font-size: 12px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about__chip svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .about__chip:hover {
+    transform: translateY(-3px);
+    background: var(--bg);
+    color: var(--cream);
+  }
 }
 
 @media (max-width: 900px) {
   .about {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .about {
-    padding: 64px 24px;
   }
 }

@@ -1,4 +1,5 @@
 import "./ProjectCard.css";
+import { techIconsFor } from "../icons";
 import type { Project } from "../types";
 
 type ProjectCardProps = {
@@ -35,6 +36,9 @@ function ProjectCard({ project }: ProjectCardProps) {
       <ul className="project__tags">
         {tags.map((tag) => (
           <li key={tag} className="project__tag">
+            {techIconsFor(tag).map((Icon, index) => (
+              <Icon key={index} aria-hidden="true" />
+            ))}
             {tag}
           </li>
         ))}

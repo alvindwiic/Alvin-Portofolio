@@ -1,61 +1,107 @@
 .hero {
+  /* Satu ukuran jarak untuk seluruh teks hero, supaya ritmenya konsisten */
+  --hero-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px var(--pad-x) clamp(48px, 7vw, 88px);
+
+  /* Kartu ID memulai animasinya dalam keadaan miring, dan bagian miringnya
+     sempat keluar dari lebar layar (walau belum terlihat). Di HP itu membuat
+     halaman melebar dan layar pembuka bergeser dari tengah. "clip" memotong
+     kelebihan itu tanpa mengubah tampilan. */
+  overflow-x: clip;
+}
+
+.hero__content {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 24px 64px 64px;
+  align-items: flex-start;
+  gap: var(--hero-gap);
 }
 
-.hero__status {
-  align-self: flex-end;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 260px;
-  padding: 14px 16px;
-  background: var(--accent);
-  color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Animasi masuk: tiap elemen naik sedikit demi sedikit setelah layar
+   pembuka (Intro) selesai. "backwards" menahan elemen tersembunyi selama jeda. */
+.hero__line,
+.hero__role,
+.hero__actions,
+.hero__note {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--intro-offset) + var(--d, 0ms));
 }
 
-.hero__status-label {
-  font-weight: 700;
+.hero__line:nth-child(1) {
+  --d: 0ms;
 }
 
+.hero__line:nth-child(2) {
+  --d: 100ms;
+}
+
+.hero__line:nth-child(3) {
+  --d: 200ms;
+}
+
+.hero__role {
+  --d: 350ms;
+}
+
+.hero__actions {
+  --d: 450ms;
+}
+
+.hero__note {
+  --d: 550ms;
+}
+
+/* Satu rumus untuk semua lebar layar, jadi tidak ada lompatan ukuran
+   di titik tertentu: 40px di HP kecil, naik mulus. */
 .hero__headline {
-  margin: 24px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 9.5vw, 9rem);
+  font-size: clamp(2.5rem, 8.5vw + 0.9rem, 9rem);
   line-height: 0.94;
   text-transform: uppercase;
 }
 
+/* "balance" membagi baris yang terpaksa turun secara seimbang,
+   misalnya "I'M ALVIN / DWI CAHYO", bukan "I'M ALVIN DWI / CAHYO". */
 .hero__line {
   display: block;
+  text-wrap: balance;
 }
 
 .hero__role {
   margin: 0;
   max-width: 60ch;
-  font-size: 18px;
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
+  line-height: 1.4;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 8px;
 }
 
 .hero__button {
-  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
   border: 1px solid var(--cream);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .hero__button--primary {
@@ -64,29 +110,43 @@
   color: var(--bg);
 }
 
-.hero__button:hover {
-  filter: brightness(1.15);
-}
-
 .hero__button:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 
+@media (hover: hover) {
+  .hero__button:hover {
+    transform: translateY(-3px);
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--bg);
+  }
+}
+
 .hero__note {
-  margin: 24px 0 0;
+  margin: 16px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
+  line-height: 1.5;
   opacity: 0.7;
 }
 
-@media (max-width: 640px) {
+.hero__card {
+  display: flex;
+  justify-content: center;
+}
+
+/* Layar lebar: teks di kiri, kartu di kanan */
+@media (min-width: 900px) {
   .hero {
-    padding: 8px 24px 48px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: center;
   }
 
-  .hero__status {
-    align-self: stretch;
-    min-width: 0;
+  /* Dikecilkan sedikit supaya baris headline muat di kolom kiri */
+  .hero__headline {
+    font-size: clamp(3rem, 7.4vw, 6.75rem);
   }
 }

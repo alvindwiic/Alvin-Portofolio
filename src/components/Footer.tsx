@@ -1,15 +1,20 @@
 import "./Footer.css";
 
-function Footer() {
+type FooterProps = {
+  built: string;
+  backToTop: string;
+};
+
+function Footer({ built, backToTop }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="footer">
       <p className="footer__text">
-        © {year} Alvin. Built with React + TypeScript.
+        © {year} Alvin. {built}
       </p>
       <a href="#" className="footer__top">
-        Back to top ↑
+        {backToTop}
       </a>
     </footer>
   );

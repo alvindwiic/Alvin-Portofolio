@@ -1,0 +1,463 @@
+/* Pembungkus: memberi ruang untuk tali di atas kartu dan tombol di bawahnya.
+   Lebarnya harus ditetapkan di sini karena kartu memakai "container-type". */
+.id-card-wrap {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 52px;
+}
+
+/* Kartu. "container-type" membuat ukuran huruf di dalamnya (satuan cqw)
+   ikut mengecil dan membesar mengikuti lebar kartu. */
+.id-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  transform-origin: 50% 0;
+  /* Jatuh dan berayun saat halaman terbuka, setelah layar pembuka selesai */
+  animation: card-drop 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--intro-offset) + 250ms);
+}
+
+/* Tali kartu */
+.id-card__strap {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  z-index: 2;
+  width: 26px;
+  height: 58px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.id-card__strap::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+
+/* Melayang pelan, terus-menerus */
+.id-card__float {
+  aspect-ratio: 9 / 14;
+  animation: card-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--intro-offset) + 1.7s);
+}
+
+/* Miring 3D mengikuti kursor */
+.id-card__tilt {
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.id-card[data-tilting="true"] .id-card__tilt {
+  transition: transform 0.1s linear;
+}
+
+.id-card[data-tilting="true"] .id-card__float {
+  animation-play-state: paused;
+}
+
+/* Membalik kartu */
+.id-card__inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.id-card__inner--flipped {
+  transform: rotateY(180deg);
+}
+
+.id-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(245, 236, 220, 0.16);
+  border-radius: 18px;
+  background: #151515;
+  box-shadow: 0 28px 60px -28px rgba(244, 58, 37, 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.id-card__back {
+  transform: rotateY(180deg);
+}
+
+/* Pita merah di bagian atas, dengan lubang tali */
+.id-card__band {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 15%;
+  min-height: 52px;
+  padding: 0 5cqw 3cqw;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.9cqw, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.id-card__slot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 18cqw;
+  height: 8px;
+  border-radius: 8px;
+  background: #151515;
+  transform: translateX(-50%);
+}
+
+/* Foto */
+.id-card__photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 4cqw 4cqw 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+/* --photo-y menentukan bagian foto yang tampil di bingkai:
+   0% = bagian paling atas foto, 100% = bagian paling bawah.
+   Naikkan angkanya kalau wajah terlalu rendah, turunkan kalau terlalu tinggi. */
+.id-card__photo {
+  --photo-y: 25%;
+}
+
+.id-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--photo-y);
+}
+
+.id-card__status {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.8cqw, 11px);
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.id-card__status-label,
+.id-card__status-detail {
+  display: block;
+}
+
+.id-card__status-label {
+  font-weight: 700;
+}
+
+.id-card__status-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+/* Nama dan peran */
+.id-card__identity {
+  flex-shrink: 0;
+  padding: 4cqw 5cqw 0;
+}
+
+.id-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 10.5cqw, 2.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.id-card__role {
+  margin: 1.5cqw 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.9cqw, 11px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* Rincian */
+.id-card__details {
+  display: grid;
+  flex-shrink: 0;
+  gap: 4px;
+  margin: 3cqw 5cqw 0;
+  padding: 3cqw 0 0;
+  border-top: 1px solid rgba(245, 236, 220, 0.18);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.9cqw, 11px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.id-card__detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.id-card__detail dt {
+  opacity: 0.6;
+}
+
+.id-card__detail dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Bagian bawah: logo teknologi dan barcode */
+.id-card__footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3cqw 5cqw 4.5cqw;
+}
+
+.id-card__stack {
+  display: flex;
+  gap: 2.4cqw;
+  font-size: clamp(13px, 4.4cqw, 17px);
+  opacity: 0.85;
+}
+
+.id-card__barcode {
+  flex: 0 0 26cqw;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cream) 0 2px,
+    transparent 2px 4px,
+    var(--cream) 4px 5px,
+    transparent 5px 9px,
+    var(--cream) 9px 12px,
+    transparent 12px 14px
+  );
+  opacity: 0.8;
+}
+
+/* Sisi belakang */
+.id-card__back-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4cqw;
+  min-height: 0;
+  padding: 6cqw 5cqw 0;
+}
+
+.id-card__back-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 12cqw, 2.9rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.id-card__links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.id-card__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 2cqw;
+  border-bottom: 1px solid rgba(245, 236, 220, 0.18);
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 3.1cqw, 12px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.id-card__link > svg {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.id-card__link-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.id-card__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.id-card__back-name {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.8cqw, 11px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Kilau cahaya yang mengikuti kursor */
+.id-card__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.2),
+    transparent 55%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Sisi belakang terbalik, jadi posisi horizontalnya juga dibalik */
+.id-card__back .id-card__glare {
+  background: radial-gradient(
+    circle at calc(100% - var(--mx)) var(--my),
+    rgba(255, 255, 255, 0.2),
+    transparent 55%
+  );
+}
+
+.id-card[data-tilting="true"] .id-card__glare {
+  opacity: 1;
+}
+
+/* Tombol balik kartu */
+.id-card__flip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(245, 236, 220, 0.4);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.id-card__flip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .id-card__link:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .id-card__flip:hover {
+    border-color: var(--cream);
+    background: var(--cream);
+    color: var(--bg);
+  }
+}
+
+/* Layar sentuh tidak punya kursor: kartu bergoyang pelan dengan sendirinya */
+@media (hover: none) {
+  .id-card__tilt {
+    animation: card-sway 8s ease-in-out infinite;
+  }
+}
+
+@keyframes card-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) rotate(-8deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(8px) rotate(3deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes card-sway {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-7deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-2deg) rotateY(7deg);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
