@@ -41,6 +41,7 @@ export type Project = {
   title: string;
   kind: string;
   description: string;
+  highlights?: string[];
   tags: string[];
   tone: "cream" | "accent";
   image?: ImageSource;
@@ -63,6 +64,8 @@ export type ContactContent = {
   heading: string[];
   text: string;
   email: string;
+  copyLabel: string;
+  copiedLabel: string;
   links: CtaLink[];
 };
 

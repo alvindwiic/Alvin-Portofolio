@@ -1,41 +1,40 @@
 .project {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  height: 100%;
+  border: 1px solid rgba(245, 236, 220, 0.16);
+  background: rgba(245, 236, 220, 0.02);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
 }
 
-.project__poster {
+.project__preview {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid rgba(245, 236, 220, 0.14);
+  background: #151515;
+}
+
+.project__preview--cream {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: clamp(260px, 30vw, 360px);
-  padding: clamp(16px, 2vw, 24px);
-  color: var(--bg);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.project__poster--cream {
+  align-items: flex-end;
+  padding: 20px;
   background: var(--cream);
+  color: var(--bg);
 }
 
-.project__poster--accent {
+.project__preview--accent {
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
   background: var(--accent);
-}
-
-/* Varian dengan tangkapan layar: gambar memenuhi poster,
-   label dan judul jadi blok solid di atasnya. */
-.project__poster--image {
-  padding: 0;
-  background: var(--bg);
-  color: var(--cream);
+  color: var(--bg);
 }
 
 .project__image {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -43,52 +42,83 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.project__fallback-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 26px);
+}
+
+.project__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .project__kind {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--accent);
 }
 
 .project__title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 0.98;
   text-transform: uppercase;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.project__poster--image .project__kind,
-.project__poster--image .project__title {
-  position: relative;
-  align-self: flex-start;
-  padding: 6px 12px;
-  background: var(--bg);
-  color: var(--cream);
-}
-
-.project__poster--image .project__kind {
-  margin: 16px 16px 0;
-}
-
-.project__poster--image .project__title {
-  margin: 0 16px 16px;
-  font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
 .project__description {
   margin: 0;
-  max-width: 52ch;
-  line-height: 1.5;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+.project__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__highlight {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.project__highlight::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
 }
 
 .project__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -98,7 +128,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border: 1px solid rgba(245, 236, 220, 0.4);
+  border: 1px solid rgba(245, 236, 220, 0.25);
   font-family: var(--font-mono);
   font-size: 11px;
   transition:
@@ -109,7 +139,10 @@
 .project__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 8px 20px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 236, 220, 0.12);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -117,7 +150,7 @@
 }
 
 .project__links a {
-  padding: 8px 0 6px;
+  padding: 6px 0 4px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
     no-repeat;
   color: var(--accent);
@@ -130,16 +163,13 @@
 
 /* Efek saat kursor di atas kartu (hanya di perangkat yang punya kursor) */
 @media (hover: hover) {
-  .project:hover .project__poster {
-    transform: translateY(-6px);
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: rgba(244, 58, 37, 0.6);
   }
 
   .project:hover .project__image {
-    transform: scale(1.05);
-  }
-
-  .project:hover .project__title {
-    transform: translateX(6px);
+    transform: scale(1.04);
   }
 
   .project__tag:hover {

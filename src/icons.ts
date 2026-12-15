@@ -11,7 +11,7 @@ import {
   FaSass,
   FaWhatsapp,
 } from "react-icons/fa6";
-import { SiNetlify, SiTypescript, SiVite } from "react-icons/si";
+import { SiNetlify, SiTypescript, SiVercel, SiVite } from "react-icons/si";
 
 // Kunci memakai huruf kecil. Tambah logo baru cukup dengan menambah satu baris.
 const techIcons: Record<string, IconType> = {
@@ -25,6 +25,7 @@ const techIcons: Record<string, IconType> = {
   git: FaGitAlt,
   github: FaGithub,
   netlify: SiNetlify,
+  vercel: SiVercel,
 };
 
 const socialIcons: Record<string, IconType> = {

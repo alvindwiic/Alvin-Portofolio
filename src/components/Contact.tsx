@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import "./Contact.css";
 import Reveal from "./Reveal";
 import { socialIconFor } from "../icons";
@@ -5,7 +6,31 @@ import type { ContactContent } from "../types";
 
 type ContactProps = ContactContent;
 
-function Contact({ heading, text, email, links }: ContactProps) {
+function Contact({
+  heading,
+  text,
+  email,
+  copyLabel,
+  copiedLabel,
+  links,
+}: ContactProps) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      // Fallback tidak diperlukan karena tautan mailto tetap tersedia
+    }
+  }
+
   return (
     <section className="contact" id="contact">
       <Reveal className="contact__inner">
@@ -19,9 +44,19 @@ function Contact({ heading, text, email, links }: ContactProps) {
 
         <p className="contact__text">{text}</p>
 
-        <a href={`mailto:${email}`} className="contact__email">
-          {email}
-        </a>
+        <div className="contact__email-row">
+          <a href={`mailto:${email}`} className="contact__email">
+            {email}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="contact__copy"
+            aria-live="polite"
+          >
+            {copied ? copiedLabel : copyLabel}
+          </button>
+        </div>
 
         <ul className="contact__links">
           {links.map((link) => {
